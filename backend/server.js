@@ -3,6 +3,7 @@ import cors from "cors";
 import db from "./db.js";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
+import { verifyToken, verifyAdmin } from "./middleware.js";
 const app = express();
 
 app.use(cors());
@@ -20,6 +21,16 @@ app.get("/products", async (req, res) => {
         console.log(err);
         res.status(500).json({ error: "Database error" });
     }
+});
+
+
+// Admin access it role is to provide a secure endpoint that only authenticated users with an administrator role can access.
+app.get("/admin", verifyToken, verifyAdmin, (req, res) => {
+
+    res.json({
+        message: "Welcome to the Admin Dashboard"
+    });
+
 });
 
 app.listen(process.env.PORT, () => {
