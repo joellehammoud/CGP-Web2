@@ -1,4 +1,6 @@
 
+import { useState, useEffect } from "react";
+import axios from "axios";
 import Carousel from '../Components/Carousel';
 import ProductCard from '../Components/ProductCard';
 function Products() {
@@ -25,49 +27,29 @@ function Products() {
 
   ];
 
+const [products, setProducts] = useState([]);//we Created an initially empty products array. Stores the products retrieved from the database.
 
-  const products = [
-    {
-      id: 1,
-      tag: 'Bestseller',
-      image: '/Amber.jpg',
-      type: 'Hand-Poured Candle',
-      name: 'Amber & Oud',
-      description:
-        'Rich oriental warmth — premium soy wax infused with pure oud resin and warm amber accord. Burns 45+ hours.',
-      price: 28
-    },
-    {
-      id: 2,
-      tag: 'Popular',
-      image: '/gypset.jpg',
-      type: 'Gypsum',
-      name: 'Gypsum Set',
-      description:
-        'Handmade gypsum set — 3 unique pieces that add depth and texture to any space. Custom sizes available.',
-      price: 27
-    },
-    {
-      id: 3,
-      tag: 'Special',
-      image: '/jarcandle.jpg',
-      type: 'Gypsum and Candle Set',
-      name: 'Jar with Flower Candles 🌸',
-      description:
-        'A little jar filled with blooming beauty. These flower candles are lovingly handcrafted to create a cozy, romantic glow.',
-      price: 12
-    },
-    {
-      id: 4,
-      tag: 'New Arrival',
-      image: '/cactus.jpg',
-      type: 'Gypsum',
-      name: 'Tray with Candles',
-      description:
-        'A beautifully arranged candle tray that brings instant coziness to your space. Perfect for coffee tables, bedside corners, or gifting.',
-      price: 14
+useEffect(() => {
+//use effect Runs the fetching code when the component loads.
+  const fetchProducts = async () => { // asyn Allows us to use await.
+    try {
+
+      const res = await axios.get(
+        "http://localhost:5000/products"
+      );// await Waits for the backend response.
+      //axios.get()	Sends a GET request to the backend.
+
+      setProducts(res.data);//res.data	Contains the four products .
+
+    } catch (err) {
+      console.log(err);//catch	Handles request errors.
     }
-  ];
+  };
+
+  fetchProducts();
+
+}, []);//[]	Prevents the effect from running after every render.
+ 
   return (
 
     
