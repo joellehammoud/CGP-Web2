@@ -33,6 +33,174 @@ app.get("/admin", verifyToken, verifyAdmin, (req, res) => {
 
 });
 
+
+// Validate product information it role is to ensure that the product data received from the frontend meets specific criteria before being processed or stored in the database. It checks for required fields, valid data types, and acceptable value ranges, returning error messages if any validation fails.
+function validateProduct(product) {
+
+    const { name, price, stock, image, type } = product;
+
+    if (typeof name !== "string" || !name.trim() ||
+        typeof image !== "string" || !image.trim() ||
+        typeof type !== "string" || !type.trim()) {
+
+        return "Please fill all required fields";
+    }
+
+    if (price === undefined || price === null ||
+        String(price).trim() === "" ||
+        !Number.isFinite(Number(price)) ||
+        Number(price) < 0) {
+
+        return "Invalid product price";
+    }
+
+    if (stock === undefined || stock === null ||
+        String(stock).trim() === "" ||
+        !Number.isInteger(Number(stock)) ||
+        Number(stock) < 0) {
+
+        return "Invalid stock quantity";
+    }
+
+    return null;
+}
+
+
+// Add a new product its role is to 
+app.post("/products", verifyToken, verifyAdmin,
+    async (req, res) => {
+
+    const product = req.body || {};
+
+    const error = validateProduct(product);
+
+    if (error) {
+        return res.status(400).json({ message: error });
+    }
+
+    const { name, description, price, image,
+            stock, tag, type } = product;
+
+    try {
+
+        const result = await db.query(
+            `INSERT INTO products
+            (name, description, price, image, stock, tag, type)
+            VALUES ($1, $2, $3, $4, $5, $6, $7)
+            RETURNING *`,
+            [name, description, price, image, stock, tag, type]
+        );
+
+        res.status(201).json({
+            message: "Product added successfully",
+            product: result.rows[0]
+        });
+
+    } catch (err) {
+
+        console.log(err);
+
+        res.status(500).json({
+            message: "Error adding product"
+        });
+    }
+});
+
+
+// Update an existing product its role is 
+app.put("/products/:id", verifyToken, verifyAdmin,
+    async (req, res) => {
+
+    const id = req.params.id;
+
+    const product = req.body || {};
+
+    const error = validateProduct(product);
+
+    if (error) {
+        return res.status(400).json({ message: error });
+    }
+
+    const { name, description, price, image,
+            stock, tag, type } = product;
+
+    try {
+
+        const result = await db.query(
+            `UPDATE products
+             SET name = $1,
+                 description = $2,
+                 price = $3,
+                 image = $4,
+                 stock = $5,
+                 tag = $6,
+                 type = $7
+             WHERE id = $8
+             RETURNING *`,
+            [name, description, price, image,
+             stock, tag, type, id]
+        );
+
+        if (result.rows.length === 0) {
+            return res.status(404).json({
+                message: "Product not found"
+            });
+        }
+
+        res.json({
+            message: "Product updated successfully",
+            product: result.rows[0]
+        });
+
+    } catch (err) {
+
+        console.log(err);
+
+        res.status(500).json({
+            message: "Error updating product"
+        });
+    }
+});
+
+// Delete a product
+app.delete("/products/:id", verifyToken, verifyAdmin,
+    async (req, res) => {
+
+    const id = req.params.id;
+
+    try {
+
+        const result = await db.query(
+            "DELETE FROM products WHERE id = $1 RETURNING *",
+            [id]
+        );
+
+        if (result.rows.length === 0) {
+            return res.status(404).json({
+                message: "Product not found"
+            });
+        }
+
+        res.json({
+            message: "Product deleted successfully"
+        });
+
+    } catch (err) {
+
+        if (err.code === "23503") {
+            return res.status(409).json({
+                message: "Product is linked to orders or reviews"
+            });
+        }
+
+        console.log(err);
+
+        res.status(500).json({
+            message: "Error deleting product"
+        });
+    }
+});
+
 app.listen(process.env.PORT, () => {
     console.log("Server running on port 5000");
 });
