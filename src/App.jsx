@@ -1,3 +1,4 @@
+import Admin from './Pages/Admin';
 import { useEffect, useState } from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
 import Navbar from './Components/Navbar';
@@ -26,6 +27,11 @@ function App() {
     <>
       <Navbar user={session?.user} onLogout={() => setSession(null)} />
       <Routes>
+        <Route path="/admin" element={
+          !session ? <Navigate to="/login" replace /> :
+          session.user.role === "admin" ? <Admin token={session.token} /> :
+          <Navigate to="/products" replace />
+        } />
         <Route path="/" element={<Home />} />
         <Route path="/about" element={<About />} />
         <Route path="/products" element={<Products />} />

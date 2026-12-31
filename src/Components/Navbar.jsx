@@ -26,6 +26,7 @@ function Navbar({ user, onLogout }) {
           <NavLink className="top-nav-link" to="/contact">Contact</NavLink>
           {user ? (
             <>
+              {user.role === "admin" && <NavLink className="top-nav-link" to="/admin">Admin</NavLink>}
               <span className="jj-greeting">Hi, {user.name}</span>
               <button type="button" className="top-nav-link jj-action" onClick={logout}>Log out</button>
             </>
