@@ -3,7 +3,7 @@ import { useState, useEffect } from "react";
 import axios from "axios";
 import Carousel from '../Components/Carousel';
 import ProductCard from '../Components/ProductCard';
-function Products() {
+function Products({ cart, addProduct }) {
   const slides = [
 
     {
@@ -27,34 +27,34 @@ function Products() {
 
   ];
 
-const [products, setProducts] = useState([]);//we Created an initially empty products array. Stores the products retrieved from the database.
+  const [products, setProducts] = useState([]);//we Created an initially empty products array. Stores the products retrieved from the database.
 
-useEffect(() => {
-//use effect Runs the fetching code when the component loads.
-  const fetchProducts = async () => { // asyn Allows us to use await.
-    try {
+  useEffect(() => {
+    //use effect Runs the fetching code when the component loads.
+    const fetchProducts = async () => { // asyn Allows us to use await.
+      try {
 
-      const res = await axios.get(
-        "http://localhost:5000/products"
-      );// await Waits for the backend response.
-      //axios.get()	Sends a GET request to the backend.
+        const res = await axios.get(
+          "http://localhost:5000/products"
+        );// await Waits for the backend response.
+        //axios.get()	Sends a GET request to the backend.
 
-      setProducts(res.data);//res.data	Contains the four products .
+        setProducts(res.data);//res.data	Contains the four products .
 
-    } catch (err) {
-      console.log(err);//catch	Handles request errors.
-    }
-  };
+      } catch (err) {
+        console.log(err);//catch	Handles request errors.
+      }
+    };
 
-  fetchProducts();
+    fetchProducts();
 
-}, []);//[]	Prevents the effect from running after every render.
- 
+  }, []);//The empty array ensures the effect runs only once when the component mounts.
+
   return (
 
-    
-      
-     <>
+
+
+    <>
       <Carousel slides={slides} />
 
       <section className="section-pad bg-cream gap-5">
@@ -88,6 +88,10 @@ useEffect(() => {
               <ProductCard
                 key={product.id}
                 product={product}
+                addProduct={addProduct}
+                quantity={
+                  cart.find(item => item.id === product.id)?.quantity || 0
+                }
               />
             ))}
           </div>
@@ -96,7 +100,7 @@ useEffect(() => {
       </section>
     </>
 
-   
+
   );
 }
 

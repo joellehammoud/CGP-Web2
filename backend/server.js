@@ -3,8 +3,11 @@ import cors from "cors";
 import db from "./db.js";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
+import orders from "./orders.js";
 import { verifyToken, verifyAdmin } from "./middleware.js";
 const app = express();
+app.use(express.json());//for orders
+app.use("/orders", orders);
 
 app.use(cors());
 app.use(express.json());

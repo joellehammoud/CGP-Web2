@@ -1,0 +1,171 @@
+.web-header .jj-cart-link,
+.jj-stepper {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px
+}
+
+.jj-cart-link span {
+    background: var(--brown);
+    color: white;
+    padding: 3px 7px;
+    border-radius: 20px
+}
+
+.product-card:has(.jj-buy) {
+    display: flex;
+    flex-direction: column
+}
+
+.jj-buy {
+    display: block;
+    border: 0;
+    border-radius: 7px;
+    background: var(--amber-dark);
+    color: white;
+    padding: 12px 20px;
+    text-align: center;
+    font-weight: 700;
+    cursor: pointer
+}
+
+.product-card .jj-buy {
+    margin: auto 22px 22px
+}
+
+.jj-buy:hover {
+    background: var(--brown)
+}
+
+.jj-buy:disabled,
+.jj-stepper button:disabled {
+    opacity: .6;
+    cursor: default
+}
+
+.jj-basket {
+    width: min(1080px, 92%);
+    margin: 48px auto;
+    min-height: 55vh
+}
+
+.jj-basket h1 {
+    margin: 14px 0 28px;
+    font-size: clamp(34px, 5vw, 50px)
+}
+
+.jj-basket h2 {
+    margin: 0 0 6px;
+    font-size: 22px;
+    overflow-wrap: anywhere
+}
+
+.jj-basket a:not(.jj-buy),
+.jj-line button {
+    color: var(--amber-dark);
+    text-decoration: underline
+}
+
+.jj-columns {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
+    gap: 22px;
+    align-items: start
+}
+
+.jj-basket section,
+.jj-basket aside {
+    padding: 22px;
+    background: white;
+    border-radius: 14px;
+    border: 1px solid var(--border)
+}
+
+.jj-basket article {
+    display: grid;
+    grid-template-columns: 96px 1fr auto;
+    gap: 18px;
+    align-items: center
+}
+
+.jj-basket article+article {
+    border-top: 1px solid var(--border);
+    margin-top: 20px;
+    padding-top: 20px
+}
+
+.jj-basket img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 9px
+}
+
+.jj-stepper {
+    display: flex;
+    margin-top: 10px;
+    gap: 14px
+}
+
+.jj-stepper button {
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    width: 36px;
+    height: 36px
+}
+
+.jj-line {
+    display: grid;
+    gap: 12px;
+    text-align: right
+}
+
+.jj-line button {
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer
+}
+
+.jj-basket aside {
+    background: var(--peach)
+}
+
+.jj-basket aside .jj-buy {
+    width: 100%;
+    margin-top: 18px;
+    box-sizing: border-box
+}
+
+.jj-basket strong {
+    float: right
+}
+
+.jj-basket [role=alert] {
+    color: #802832
+}
+
+@media(max-width:800px) {
+    .jj-columns {
+        grid-template-columns: 100%
+    }
+}
+
+@media(max-width:520px) {
+    .jj-basket article {
+        grid-template-columns: 64px 1fr;
+        gap: 12px
+    }
+
+    .jj-line {
+        grid-column: 1/-1;
+        display: flex;
+        justify-content: space-between
+    }
+
+    .jj-basket section,
+    .jj-basket aside {
+        padding: 16px
+    }
+}

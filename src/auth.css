@@ -1,63 +1,135 @@
 /* Reuse the colors and fonts from style.css. */
-.web-header .container, .web-header .top-navbar {
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px;
-  padding-block: 6px;
+.web-header .container,
+.web-header .top-navbar {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    padding-block: 6px;
 }
-.web-header .top-navbar { overflow: visible; }
-.web-header .top-nav-link { padding: 10px 13px; text-decoration: none; }
-.web-header .jj-action, .jj-auth .explore-button {
-  background: var(--amber-dark);
-  border-color: var(--amber-dark);
-  color: white;
-  cursor: pointer;
+
+.web-header .top-navbar {
+    overflow: visible;
 }
-.web-header .jj-action:hover, .jj-auth .explore-button:hover {
-  background: var(--brown);
-  border-color: var(--brown);
-  color: white;
+
+.web-header .top-nav-link {
+    padding: 10px 13px;
+    text-decoration: none;
 }
-.jj-greeting { overflow-wrap: anywhere; max-width: 15rem; font-weight: bold; }
+
+.web-header .jj-action,
+.jj-auth .explore-button {
+    background: var(--amber-dark);
+    border-color: var(--amber-dark);
+    color: white;
+    cursor: pointer;
+}
+
+.web-header .jj-action:hover,
+.jj-auth .explore-button:hover {
+    background: var(--brown);
+    border-color: var(--brown);
+    color: white;
+}
+
+.jj-greeting {
+    overflow-wrap: anywhere;
+    max-width: 15rem;
+    font-weight: bold;
+}
+
 .jj-auth {
-  display: grid;
-  place-items: center;
-  min-height: 68vh;
-  padding: 52px 16px;
-  background: linear-gradient(130deg, var(--cream), var(--peach));
+    display: grid;
+    place-items: center;
+    min-height: 68vh;
+    padding: 52px 16px;
+    background: linear-gradient(130deg, var(--cream), var(--peach));
 }
+
 .jj-auth form {
-  box-sizing: border-box;
-  width: min(100%, 440px);
-  min-width: 0;
-  padding: clamp(22px, 5vw, 42px);
-  background: var(--white);
-  border: 1px solid var(--border);
-  border-top: 4px solid var(--amber);
-  border-radius: 14px;
-  box-shadow: 0 12px 42px #3e2a1e10;
+    box-sizing: border-box;
+    width: min(100%, 440px);
+    min-width: 0;
+    padding: clamp(22px, 5vw, 42px);
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--amber);
+    border-radius: 14px;
+    box-shadow: 0 12px 42px #3e2a1e10;
 }
-.jj-auth h1 { font-size: clamp(26px, 5vw, 34px); text-align: center; margin: 0 0 24px; }
-.jj-auth label { display: block; font-weight: bold; margin: 16px 0 6px; }
+
+.jj-auth h1 {
+    font-size: clamp(26px, 5vw, 34px);
+    text-align: center;
+    margin: 0 0 24px;
+}
+
+.jj-auth label {
+    display: block;
+    font-weight: bold;
+    margin: 16px 0 6px;
+}
+
 .jj-auth input {
-  box-sizing: border-box;
-  width: 100%;
-  padding: 12px;
-  border: 1px solid var(--text-muted);
-  border-radius: 6px;
-  font: inherit;
-  color: var(--brown);
+    box-sizing: border-box;
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--text-muted);
+    border-radius: 6px;
+    font: inherit;
+    color: var(--brown);
 }
-.jj-auth input:focus { outline: 2px solid var(--amber); outline-offset: 2px; }
-.jj-auth small { color: var(--text-muted); display: block; margin-top: 6px; }
-.jj-auth button { width: 100%; margin-top: 22px; }
-.jj-auth button:disabled { opacity: .7; cursor: wait; }
-.jj-auth p { margin: 16px 0 0; text-align: center; color: var(--text-muted); }
-.jj-auth a { color: var(--amber-dark); font-weight: bold; text-decoration: underline; }
-.jj-auth [role="alert"] { color: #962934; }
-.jj-auth [role="status"] { color: #346447; }
+
+.jj-auth input:focus {
+    outline: 2px solid var(--amber);
+    outline-offset: 2px;
+}
+
+.jj-auth small {
+    color: var(--text-muted);
+    display: block;
+    margin-top: 6px;
+}
+
+.jj-auth button {
+    width: 100%;
+    margin-top: 22px;
+}
+
+.jj-auth button:disabled {
+    opacity: .7;
+    cursor: wait;
+}
+
+.jj-auth p {
+    margin: 16px 0 0;
+    text-align: center;
+    color: var(--text-muted);
+}
+
+.jj-auth a {
+    color: var(--amber-dark);
+    font-weight: bold;
+    text-decoration: underline;
+}
+
+.jj-auth [role="alert"] {
+    color: #962934;
+}
+
+.jj-auth [role="status"] {
+    color: #346447;
+}
+
 @media (max-width: 1199px) {
-  .web-header .container { flex-direction: column; }
-  .web-header .brand-name { text-align: center; }
-  .web-header .top-nav-link { padding: 8px; }
+    .web-header .container {
+        flex-direction: column;
+    }
+
+    .web-header .brand-name {
+        text-align: center;
+    }
+
+    .web-header .top-nav-link {
+        padding: 8px;
+    }
 }

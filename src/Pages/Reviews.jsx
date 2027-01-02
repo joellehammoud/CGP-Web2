@@ -25,8 +25,8 @@ function Reviews() {
       alt: 'Candle Book'
     }
   ];
- 
-  
+
+
   const reviews = [
     {
       id: 1,
@@ -64,75 +64,75 @@ function Reviews() {
       author: '— Reine R.'
     }
   ];
- 
+
   return (
     <>
-      
-      
- 
-    
+
+
+
+
       <Carousel slides={slides} />
- 
-      
+
+
       <section className="reviews-section bg-white mb-5 mt-5">
         <div className="container">
- 
-          
+
+
           <div className="text-center mb-5 mt-5">
             <span className="section-label">Customer Reviews</span>
             <h2 className="section-title">What Our Customers Say</h2>
           </div>
-          
-         
+
+
           <div className="row g-4">
-            
-           
+
+
             {reviews.map((review) => (
               <div key={review.id} className="col-md-6 col-lg-4">
                 <div className="card-review h-100">
-                  
-                 
-                  <div 
-                    className="rounded-circle" 
+
+
+                  <div
+                    className="rounded-circle"
                     style={{ width: '60px', height: '60px' }}
                   >
-                    <img 
-                      src={review.image} 
-                      className="review-product-img" 
+                    <img
+                      src={review.image}
+                      className="review-product-img"
                       alt={review.author}
                     />
                   </div>
-                  
-                  
+
+
                   <div className="stars">
                     {'★'.repeat(review.stars)}
                   </div>
-                  
-               
+
+
                   <p>{review.text}</p>
-                  
-                  
-                  <p style={{ 
-                    fontSize: '14px', 
-                    fontWeight: '600', 
-                    color: 'var(--amber)' 
+
+
+                  <p style={{
+                    fontSize: '14px',
+                    fontWeight: '600',
+                    color: 'var(--amber)'
                   }}>
                     {review.author}
                   </p>
-                  
+
                 </div>
               </div>
             ))}
- 
+
           </div>
- 
+
         </div>
       </section>
- 
-      
-     
+
+
+
     </>
   );
 }
- 
+
 export default Reviews;

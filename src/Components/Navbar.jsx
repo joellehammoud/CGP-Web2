@@ -1,7 +1,7 @@
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import '../style.css';
 
-function Navbar({ user, onLogout }) {
+function Navbar({ user, count, onLogout }) {
   const navigate = useNavigate();
 
   function logout() {
@@ -24,6 +24,13 @@ function Navbar({ user, onLogout }) {
           <NavLink className="top-nav-link" to="/products">Products</NavLink>
           <NavLink className="top-nav-link" to="/reviews">Reviews</NavLink>
           <NavLink className="top-nav-link" to="/contact">Contact</NavLink>
+          <NavLink className="top-nav-link jj-cart-link" to="/cart">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+              <path d="M1 3h3l3 13h12l3-10H5" />
+              <circle cx="9" cy="20" r="1.3" /><circle cx="18" cy="20" r="1.3" />
+            </svg>
+            Cart <span aria-live="polite">{count}</span>
+          </NavLink>
           {user ? (
             <>
               {user.role === "admin" && <NavLink className="top-nav-link" to="/admin">Admin</NavLink>}
@@ -43,3 +50,4 @@ function Navbar({ user, onLogout }) {
 }
 
 export default Navbar;
+
