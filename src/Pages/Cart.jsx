@@ -62,7 +62,7 @@ function Cart({ cart, setCart, token }) {
                     <section aria-label="Cart items">
                         {cart.map(p => (
                             <article key={p.id}>
-                                <img src={p.image} alt="" />
+                                <img src={import.meta.env.BASE_URL + p.image.replace(/^\//, '')} alt="" />
                                 <div>
                                     <h2>{p.name}</h2>
                                     <small>${p.price} each</small>

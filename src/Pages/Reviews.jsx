@@ -97,7 +97,7 @@ function Reviews() {
                     style={{ width: '60px', height: '60px' }}
                   >
                     <img
-                      src={review.image}
+                      src={import.meta.env.BASE_URL + review.image.replace(/^\//, '')}
                       className="review-product-img"
                       alt={review.author}
                     />

@@ -124,7 +124,7 @@ function Admin({ token }) {
                         {visible.map(p => (
                             <tr key={p.id}>
                                 <td><div className="inv-product">
-                                    <img src={p.image} alt="" />
+                                    <img src={import.meta.env.BASE_URL + p.image.replace(/^\//, '')} alt="" />
                                     <div><b>{p.name}</b><div>{p.type}</div></div>
                                 </div></td>
                                 <td data-label="Tag">{p.tag || '—'}</td>

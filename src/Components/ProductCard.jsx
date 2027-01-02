@@ -4,7 +4,11 @@ function ProductCard({ product, addProduct, quantity = 0 }) {
       <div className="product-card">
         {product.tag && <span className="product-tag">{product.tag}</span>}
         <div className="imgpr">
-          <img src={product.image} alt={product.name} className="img-fluid" />
+          <img
+            src={import.meta.env.BASE_URL + product.image.replace(/^\//, '')}
+            alt={product.name}
+            className="img-fluid"
+          />
         </div>
         <p className="product-type">{product.type}</p>
         <h3 className="prod-name">{product.name}</h3>
@@ -15,7 +19,7 @@ function ProductCard({ product, addProduct, quantity = 0 }) {
             disabled={quantity >= product.stock}>
             {product.stock === 0 ? 'Out of stock' :
               quantity >= product.stock ? 'All available units in cart' :
-              quantity ? 'Add another (' + quantity + ' in cart)' : 'Add to cart'}
+                quantity ? 'Add another (' + quantity + ' in cart)' : 'Add to cart'}
           </button>
         )}
       </div>

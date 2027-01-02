@@ -25,7 +25,7 @@ function Carousel({slides}) {
             >
               
               <img 
-                src={slide.image} 
+                src={import.meta.env.BASE_URL + slide.image.replace(/^\//, '')}
                 className="d-block w-100" 
                 alt={slide.alt || `Slide ${index + 1}`} 
               />
