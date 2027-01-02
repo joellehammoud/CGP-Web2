@@ -66,7 +66,7 @@ function Contact() {
     <>
 
       <Carousel slides={slides} />
-      <section className="section-pad bg-white  mt-5">
+     <section className="section-pad bg-white py-4">
 
 
         <div className="container">

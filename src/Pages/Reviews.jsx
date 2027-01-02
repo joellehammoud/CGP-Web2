@@ -74,7 +74,7 @@ function Reviews() {
       <Carousel slides={slides} />
 
 
-      <section className="reviews-section bg-white mb-5 mt-5">
+      <section className="reviews-section bg-white py-5">
         <div className="container">
 
 
