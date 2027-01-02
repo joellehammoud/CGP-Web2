@@ -6,12 +6,12 @@ import jwt from "jsonwebtoken";
 import orders from "./orders.js";
 import { verifyToken, verifyAdmin } from "./middleware.js";
 const app = express();
-app.use(express.json());//for orders
-app.use("/orders", orders);
+
+
 
 app.use(cors());
-app.use(express.json());
-
+app.use(express.json());//for orders
+app.use("/orders", orders);
 app.get("/", (req, res) => {
     res.send("Server is running");
 });
@@ -200,6 +200,59 @@ app.delete("/products/:id", verifyToken, verifyAdmin,
 
         res.status(500).json({
             message: "Error deleting product"
+        });
+    }
+});
+
+
+// Save contact messages
+app.post("/messages", async (req, res) => {
+
+    const { name, email, message } = req.body || {};
+
+    if (typeof name !== "string" ||
+        typeof email !== "string" ||
+        typeof message !== "string" ||
+        !name.trim() || !email.trim() || !message.trim()) {
+
+        return res.status(400).json({
+            message: "All fields are required"
+        });
+    }
+
+    if (name.trim().length > 100 ||
+        email.trim().length > 150 ||
+        message.trim().length > 2000) {
+
+        return res.status(400).json({
+            message: "Please check the length of your inputs"
+        });
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+        return res.status(400).json({
+            message: "Invalid email address"
+        });
+    }
+
+    try {
+
+        await db.query(
+            `INSERT INTO messages (name, email, message)
+             VALUES ($1, $2, $3)`,
+            [name.trim(), email.trim(), message.trim()]
+        );
+
+        res.status(201).json({
+            message: "Message sent successfully"
+        });
+
+    } catch (err) {
+
+        console.log(err);
+
+        res.status(500).json({
+            message: "Error sending message"
         });
     }
 });

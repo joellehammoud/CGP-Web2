@@ -1,7 +1,44 @@
 
-import Carousel from '../Components/Carousel';
 
+import { useState } from "react";
+import axios from "axios";
+import Carousel from '../Components/Carousel';
 function Contact() {
+
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [message, setMessage] = useState("");
+  const [result, setResult] = useState("");
+
+  const sendMessage = async (e) => {
+
+    e.preventDefault();
+
+    try {
+
+      const api = import.meta.env.VITE_API_URL ||
+        "http://localhost:5000";
+
+      const res = await axios.post(api + "/messages", {
+        name,
+        email,
+        message
+      });
+
+      setResult(res.data.message);
+
+      setName("");
+      setEmail("");
+      setMessage("");
+
+    } catch (err) {
+
+      setResult(
+        err.response?.data?.message ||
+        "Error sending message"
+      );
+    }
+  };
   const slides = [
 
     {
@@ -27,7 +64,7 @@ function Contact() {
   return (
 
     <>
-     
+
       <Carousel slides={slides} />
       <section className="section-pad bg-white  mt-5">
 
@@ -36,23 +73,50 @@ function Contact() {
 
 
 
-          <form>
+          <form onSubmit={sendMessage}>
+
+            <input
+              type="text"
+              placeholder="Full Name"
+              aria-label="Full Name"
+              className="form-control mb-3"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              maxLength={100}
+              required
+            />
 
             <input
               type="email"
               placeholder="Email"
+              aria-label="Email"
               className="form-control mb-3"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              maxLength={150}
+              required
             />
 
             <textarea
               className="form-control mb-3"
               rows="5"
               placeholder="Message"
-            ></textarea>
+              aria-label="Message"
+              value={message}
+              onChange={(e) => setMessage(e.target.value)}
+              maxLength={2000}
+              required
+            />
 
-            <button className="btn btn-dark">
-              Send
+            <button type="submit" className="explore-button">
+              Send Message
             </button>
+
+            {result && (
+              <p className="mt-3" role="status">
+                {result}
+              </p>
+            )}
 
           </form>
 
@@ -93,7 +157,7 @@ function Contact() {
 
       </section>
 
-      
+
     </>
   );
 }
