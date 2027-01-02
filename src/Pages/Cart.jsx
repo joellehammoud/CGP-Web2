@@ -35,7 +35,12 @@ function Cart({ cart, setCart, token }) {
             setOrder(res.data);
             setCart([]);
         } catch (err) {
-            setError(err.response?.data?.message || 'Could not confirm this order. Check whether it was saved before retrying.');
+            console.log("Error message:", err.message);
+            console.log("Status:", err.response?.status);
+            console.log("Response:", err.response?.data);
+
+            setError(err.response?.data?.message || err.message);
+
         } finally {
             setBusy(false);
         }

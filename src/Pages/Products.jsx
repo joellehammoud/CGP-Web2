@@ -33,10 +33,10 @@ function Products({ cart, addProduct }) {
     //use effect Runs the fetching code when the component loads.
     const fetchProducts = async () => { // asyn Allows us to use await.
       try {
+const api = import.meta.env.VITE_API_URL ||
+            "http://localhost:5000";
 
-        const res = await axios.get(
-          "http://localhost:5000/products"
-        );// await Waits for the backend response.
+const res = await axios.get(api + "/products");// await Waits for the backend response.
         //axios.get()	Sends a GET request to the backend.
 
         setProducts(res.data);//res.data	Contains the four products .
